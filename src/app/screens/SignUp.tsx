@@ -6,10 +6,8 @@ import {
   KeyboardAvoidingView,
   View,
   TextInput,
-  Button,
   TouchableOpacity,
   Text,
-  ToastAndroid,
 } from "react-native";
 import { styles } from "../styles/style";
 import { Logo } from "../../common/Logo";

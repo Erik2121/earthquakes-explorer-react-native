@@ -1,11 +1,181 @@
-import { View, Text, Button } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Image,
+  ActivityIndicator,
+  ScrollView,
+} from "react-native";
+import React, { useState } from "react";
+import RNPickerSelect from "react-native-picker-select";
 import { FIREBASE_AUTH } from "../../Firebase";
+import { styles } from "../styles/style";
+import { SafeAreaView } from "react-native-safe-area-context";
+import axios from "axios";
+import { useEffect } from "react";
+import { EarthquakeCard } from "../common/EarthquakeCard";
 
 export const Home = () => {
+  const [selectMagnitude, setSelectMagnitude] = useState<string | null>(null);
+  const [selectPeriod, setSelectPeriod] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [earthquakes, setEarthquakes] = useState<any[]>([]);
+
+  const placeholder = {
+    label: "Select an option...",
+    value: null,
+  };
+
+  const options = [
+    { label: "Any", value: "all" },
+    { label: "4.5+", value: "4.5" },
+    { label: "2.5+", value: "2.5" },
+    { label: "1+", value: "1.0" },
+  ];
+
+  const period = [
+    { label: "Past hour", value: "hour" },
+    { label: "Past day", value: "day" },
+    { label: "Past week", value: "week" },
+    { label: "Past month", value: "month" },
+  ];
+
+  const fetchEarthquakes = (url: string) => {
+    axios
+      .get(url)
+      .then((response) => {
+        setLoading(true);
+        setEarthquakes(response.data.features);
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    if (selectMagnitude && selectPeriod)
+      fetchEarthquakes(
+        `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${selectMagnitude}_${selectPeriod}.geojson`
+      );
+    else setEarthquakes([]);
+  }, [selectMagnitude, selectPeriod]);
+
+  const getColorBasedOnMagnitude = (magnitude: number) => {
+    if (magnitude < 2) {
+      return "green";
+    } else if (magnitude >= 2 && magnitude < 4) {
+      return "orange";
+    } else {
+      return "red";
+    }
+  };
+
   return (
-    <View>
-      <Text>Home</Text>
-      <Button title="Logout" onPress={() => FIREBASE_AUTH.signOut()} />
-    </View>
+    <SafeAreaView style={styles.insideContainer}>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <TouchableOpacity>
+          <Image
+            source={require("../../assets/account.png")}
+            style={{ width: 19, height: 19 }}
+          />
+        </TouchableOpacity>
+        <Text>Home</Text>
+        <TouchableOpacity onPress={() => FIREBASE_AUTH.signOut()}>
+          <Text style={{ color: "#004BA8" }}>Logout</Text>
+        </TouchableOpacity>
+      </View>
+      <View
+        style={{
+          marginTop: 15,
+        }}
+      >
+        <View
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+          }}
+        >
+          {period.map((item, index) => (
+            <TouchableOpacity
+              key={index}
+              onPress={() => setSelectPeriod(item.value)}
+            >
+              <Text>{item.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <View
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Text
+            style={{
+              marginBottom: 0,
+              marginTop: 20,
+              fontSize: 20,
+              fontWeight: "bold",
+              color: "#004BA8",
+            }}
+          >
+            Magnitude
+          </Text>
+          <RNPickerSelect
+            placeholder={placeholder}
+            items={options}
+            onValueChange={(value) => setSelectMagnitude(value)}
+            value={selectMagnitude}
+          />
+        </View>
+        <View
+          style={{
+            height: "75%",
+            width: "100%",
+          }}
+        >
+          {earthquakes.length == 0 ? (
+            <Text
+              style={{
+                marginTop: 200,
+                marginLeft: "auto",
+                marginRight: "auto",
+              }}
+            >
+              {loading ? "Loading..." : "No earthquakes found for this period"}
+            </Text>
+          ) : (
+            <ScrollView
+              style={{
+                height: "100%",
+                width: "100%",
+              }}
+            >
+              {earthquakes.map((earthquake, index) => (
+                <EarthquakeCard
+                  key={index}
+                  color={getColorBasedOnMagnitude(earthquake.properties.mag)}
+                  title={earthquake.properties.place}
+                  mag={earthquake.properties.mag.toFixed(2)}
+                  detailsPageUrl={earthquake.properties.url}
+                />
+              ))}
+            </ScrollView>
+          )}
+        </View>
+      </View>
+    </SafeAreaView>
   );
 };

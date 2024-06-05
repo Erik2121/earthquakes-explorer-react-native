@@ -29,17 +29,6 @@ export const Login = ({ navigation }: any) => {
     }
   };
 
-  //   const handleSignUp = async () => {
-  //     setLoading(true);
-  //     try {
-  //       await createUserWithEmailAndPassword(auth, email, password);
-  //     } catch (error: any) {
-  //       alert(error.message);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
   return (
     <SafeAreaView>
       <KeyboardAvoidingView behavior="padding">
