@@ -11,6 +11,7 @@ import { Settings } from "./src/app/screens/Settings";
 import { MyReports } from "./src/app/screens/MyReports";
 import { MyReportsDetails } from "./src/app/screens/MyReportsDetails";
 import { ReportEarthquake } from "./src/app/screens/ReportEarthquake";
+import { Account } from "./src/app/screens/MyAccount";
 
 const Stack = createNativeStackNavigator();
 
@@ -47,6 +48,11 @@ const InsideLayout = () => {
       <InsideStack.Screen
         name="ReportEarthquake"
         component={ReportEarthquake}
+        options={{ headerShown: false }}
+      />
+      <InsideStack.Screen
+        name="Account"
+        component={Account}
         options={{ headerShown: false }}
       />
     </InsideStack.Navigator>

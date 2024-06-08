@@ -67,7 +67,7 @@ export const Home = ({ navigation }: any) => {
           alignItems: "center",
         }}
       >
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate("Account")}>
           <Image
             source={require("../../assets/account.png")}
             style={{ width: 19, height: 19 }}
