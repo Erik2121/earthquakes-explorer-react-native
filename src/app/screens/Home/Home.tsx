@@ -1,9 +1,10 @@
-import { useEffect } from "react";
 import React, { useState } from "react";
+import { useCallback, useEffect } from "react";
 import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
 
 import axios from "axios";
 import RNPickerSelect from "react-native-picker-select";
+import { useFocusEffect } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { FIREBASE_AUTH } from "../../../Firebase";
@@ -56,12 +57,19 @@ export const Home = ({ navigation }: any) => {
       });
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      setSelectMagnitude(null);
+      setSelectPeriod(null);
+      return () => setEarthquakes([]);
+    }, [])
+  );
+
   useEffect(() => {
     if (selectMagnitude && selectPeriod)
       fetchEarthquakes(
         `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${selectMagnitude}_${selectPeriod}.geojson`
       );
-    else setEarthquakes([]);
   }, [selectMagnitude, selectPeriod]);
 
   return (
@@ -100,6 +108,12 @@ export const Home = ({ navigation }: any) => {
           {period.map((item, index) => (
             <TouchableOpacity
               key={index}
+              style={{
+                backgroundColor:
+                  selectPeriod === item.value ? "#004BA8" : "#E0E0E0",
+                padding: 6,
+                borderRadius: 5,
+              }}
               onPress={() => setSelectPeriod(item.value)}
             >
               <Text>{item.label}</Text>
