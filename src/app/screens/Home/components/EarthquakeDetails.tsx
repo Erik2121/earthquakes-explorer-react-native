@@ -99,7 +99,13 @@ export const EarthquakeDetails = ({ route, navigation }: any) => {
           <DetailsCard title="Tsunami risk:" value={details?.tsunami} />
         </View>
       ) : (
-        <View>
+        <View
+          style={{
+            display: "flex",
+            alignItems: "center",
+            marginTop: 200,
+          }}
+        >
           <Text>Loading...</Text>
         </View>
       )}

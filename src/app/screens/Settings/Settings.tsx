@@ -20,7 +20,7 @@ export const Settings = ({ navigation }: any) => {
       <View
         style={{
           width: "100%",
-          height: "91%",
+          height: "92%",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",

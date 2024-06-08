@@ -23,7 +23,7 @@ export const ReportEarthquake = ({ navigation }: any) => {
         `https://example.mockapi.io/earthquake/myReportedEarthquakes`,
         {
           title,
-          mag: magnitude,
+          mag: magnitude as unknown as number,
           place,
           time: date,
           tsunami,
