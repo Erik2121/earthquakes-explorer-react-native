@@ -14,7 +14,7 @@ import { getColorBasedOnMagnitude } from "../../common/utilities/functions";
 import { getData, storeData } from "../../common/utilities/localDataStorage";
 import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
 
-export const MyReports = ({ navigation }: any) => {
+export const Reports = ({ navigation }: any) => {
   const [loading, setLoading] = useState(false);
   const [earthquakes, setEarthquakes] = useState<Earthquake[]>([]);
   const [search, setSearch] = useState("");
@@ -74,7 +74,7 @@ export const MyReports = ({ navigation }: any) => {
       >
         <View>
           <Text style={{ fontSize: 20, color: "#004BA8" }}>
-            My Reported Earthquakes
+            Reported Earthquakes
           </Text>
         </View>
         <TouchableOpacity

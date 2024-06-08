@@ -10,10 +10,11 @@ import { Login } from "./src/app/screens/LogIn/Login";
 import { SignUp } from "./src/app/screens/SignUp/SignUp";
 import { Account } from "./src/app/screens/Account/MyAccount";
 import { Settings } from "./src/app/screens/Settings/Settings";
-import { MyReports } from "./src/app/screens/UserReports/MyReports";
+
 import { ReportEarthquake } from "./src/app/screens/UserReports/ReportEarthquake";
 import { EarthquakeDetails } from "./src/app/screens/Home/components/EarthquakeDetails";
-import { MyReportsDetails } from "./src/app/screens/UserReports/components/MyReportsDetails";
+import { Reports } from "./src/app/screens/UserReports/Reports";
+import { ReportsDetails } from "./src/app/screens/UserReports/components/ReportsDetails";
 
 const Stack = createNativeStackNavigator();
 
@@ -39,12 +40,12 @@ const InsideLayout = () => {
       />
       <InsideStack.Screen
         name="MyReports"
-        component={MyReports}
+        component={Reports}
         options={{ headerShown: false }}
       />
       <InsideStack.Screen
         name="MyReportsDetails"
-        component={MyReportsDetails}
+        component={ReportsDetails}
         options={{ headerShown: false }}
       />
       <InsideStack.Screen

@@ -4,7 +4,7 @@ import { TouchableOpacity, View, Image, Text } from "react-native";
 import axios from "axios";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Earthquake } from ".././../../common/utilities/Types";
+import { Earthquake } from "../../../common/utilities/Types";
 import { styles } from "../../../common/styles/style";
 import { DetailsCard } from "../../../common/components/DetailsCard";
 import {
@@ -12,7 +12,7 @@ import {
   showToastWithGravityAndOffset,
 } from "../../../common/utilities/functions";
 
-export const MyReportsDetails = ({ route, navigation }: any) => {
+export const ReportsDetails = ({ route, navigation }: any) => {
   const { detailsUrl } = route.params;
 
   const [details, setDetails] = useState<Earthquake | null>(null);
