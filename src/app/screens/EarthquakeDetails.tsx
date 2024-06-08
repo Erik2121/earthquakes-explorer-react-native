@@ -81,7 +81,7 @@ export const EarthquakeDetails = ({ route, navigation }: any) => {
           <DetailsCard title="Place:" value={details?.place} />
           <DetailsCard
             title="Time:"
-            value={new Date(details?.time).toLocaleString()}
+            value={new Date(details?.time).toLocaleString() || details?.time}
           />
           <DetailsCard title="Status:" value={details?.status} />
           <DetailsCard title="Tsunami risk:" value={details?.tsunami} />

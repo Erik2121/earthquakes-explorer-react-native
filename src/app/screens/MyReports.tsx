@@ -1,37 +1,45 @@
-import { TouchableOpacity, View, Image, Text, ScrollView } from "react-native";
+import { TouchableOpacity, View, Text, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../styles/style";
 import { Icon } from "@rneui/base";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import axios from "axios";
 import { EarthquakeCard } from "../common/EarthquakeCard";
 import { getColorBasedOnMagnitude } from "./Home";
 import NavBar from "../common/NavBar";
+import { useFocusEffect } from "@react-navigation/native";
+import { getData, storeData } from "../../common/storage/localDataStorage";
+import { showToastWithGravityAndOffset } from "../../common/functions";
 
-export const MyReports = ({ navigation }: any) => {
+export const MyReports = ({ navigation, route }: any) => {
   const [loading, setLoading] = useState(false);
   const [earthquakes, setEarthquakes] = useState<any[]>([]);
 
-  const fetchEarthquakes = (url: string) => {
-    axios
-      .get(url)
-      .then((response) => {
-        setEarthquakes(response.data);
-      })
-      .catch((error) => {
-        setLoading(false);
-        console.error(error);
-      })
-      .finally(() => {
-        setLoading(false);
+  const fetchEarthquakes = async (url: string) => {
+    try {
+      const response = await axios.get(url);
+      setEarthquakes(response.data);
+      storeData(response.data, "myReportedEarthquakes");
+    } catch (error) {
+      getData("myReportedEarthquakes").then((data) => {
+        setEarthquakes(data);
       });
+      showToastWithGravityAndOffset({
+        mess: "Error fetching data",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  useEffect(() => {
-    fetchEarthquakes(
-      `https://example.mockapi.io/earthquake/myReportedEarthquakes`
-    );
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchEarthquakes(
+        `https://example.mockapi.io/earthquake/myReportedEarthquakes`
+      );
+      return () => setLoading(true);
+    }, [])
+  );
 
   return (
     <SafeAreaView style={styles.insideContainer}>
@@ -48,7 +56,9 @@ export const MyReports = ({ navigation }: any) => {
             My Reported Earthquakes
           </Text>
         </View>
-        <TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => navigation.navigate("ReportEarthquake")}
+        >
           <Icon name="add" size={25} style={{ marginBottom: -3 }} />
         </TouchableOpacity>
       </View>
@@ -81,7 +91,9 @@ export const MyReports = ({ navigation }: any) => {
                 key={index}
                 color={getColorBasedOnMagnitude(earthquake.mag)}
                 title={earthquake.place}
-                mag={earthquake.mag.toFixed(2)}
+                mag={
+                  (earthquake?.mag as number).toFixed(2) as unknown as number
+                }
                 detailsPageUrl={earthquake.id}
                 navigationPage="MyReportsDetails"
                 navigation={navigation}

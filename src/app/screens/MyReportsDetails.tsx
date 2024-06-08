@@ -83,10 +83,7 @@ export const MyReportsDetails = ({ route, navigation }: any) => {
 
           <DetailsCard title={"Title:"} value={details?.title} />
           <DetailsCard title="Place:" value={details?.place} />
-          <DetailsCard
-            title="Time:"
-            value={new Date(details?.time).toLocaleString()}
-          />
+          <DetailsCard title="Time:" value={details?.time} />
           <DetailsCard title="Status:" value={details?.status} />
           <DetailsCard title="Tsunami risk:" value={details?.tsunami} />
         </View>
