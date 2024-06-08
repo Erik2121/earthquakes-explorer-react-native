@@ -1,15 +1,16 @@
+import { useState } from "react";
 import { View, Text, Image, TouchableOpacity, TextInput } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../styles/style";
 
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   getAuth,
   updatePassword,
   reauthenticateWithCredential,
   EmailAuthProvider,
 } from "firebase/auth";
-import { useState } from "react";
-import { showToastWithGravityAndOffset } from "../../common/functions";
+
+import { styles } from "../../common/styles/style";
+import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
 
 export const Account = ({ navigation }: any) => {
   const [newPassword, setNewPassword] = useState("");

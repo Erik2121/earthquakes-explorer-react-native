@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { FIREBASE_AUTH } from "../../Firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
 import {
   SafeAreaView,
   KeyboardAvoidingView,
@@ -9,16 +7,23 @@ import {
   TouchableOpacity,
   Text,
 } from "react-native";
-import { styles } from "../styles/style";
-import { Logo } from "../../common/Logo";
-import { showToastWithGravityAndOffset } from "../../common/functions";
+
+import { createUserWithEmailAndPassword } from "firebase/auth";
+
+import { FIREBASE_AUTH } from "../../../Firebase";
+
+import { styles } from "../../common/styles/style";
+import { Logo } from "../../common/components/Logo";
+import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
 
 export const SignUp = ({ navigation }: any) => {
+  const auth = FIREBASE_AUTH;
+
+  const [loading, setLoading] = useState(false);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const auth = FIREBASE_AUTH;
 
   const handleSignUp = async () => {
     setLoading(true);

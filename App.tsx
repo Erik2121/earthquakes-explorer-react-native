@@ -1,17 +1,19 @@
+import { useEffect, useState } from "react";
+
+import { User, onAuthStateChanged } from "firebase/auth";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Login } from "./src/app/screens/Login";
-import { Home } from "./src/app/screens/Home";
-import { useEffect, useState } from "react";
-import { User, onAuthStateChanged } from "firebase/auth";
+
 import { FIREBASE_AUTH } from "./src/Firebase";
-import { SignUp } from "./src/app/screens/SignUp";
-import { EarthquakeDetails } from "./src/app/screens/EarthquakeDetails";
-import { Settings } from "./src/app/screens/Settings";
-import { MyReports } from "./src/app/screens/MyReports";
-import { MyReportsDetails } from "./src/app/screens/MyReportsDetails";
-import { ReportEarthquake } from "./src/app/screens/ReportEarthquake";
-import { Account } from "./src/app/screens/MyAccount";
+import { Home } from "./src/app/screens/Home/Home";
+import { Login } from "./src/app/screens/LogIn/Login";
+import { SignUp } from "./src/app/screens/SignUp/SignUp";
+import { Account } from "./src/app/screens/Account/MyAccount";
+import { Settings } from "./src/app/screens/Settings/Settings";
+import { MyReports } from "./src/app/screens/UserReports/MyReports";
+import { ReportEarthquake } from "./src/app/screens/UserReports/ReportEarthquake";
+import { EarthquakeDetails } from "./src/app/screens/Home/components/EarthquakeDetails";
+import { MyReportsDetails } from "./src/app/screens/UserReports/components/MyReportsDetails";
 
 const Stack = createNativeStackNavigator();
 

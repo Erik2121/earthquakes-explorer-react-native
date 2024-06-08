@@ -1,13 +1,20 @@
-import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
-import React, { useState } from "react";
-import RNPickerSelect from "react-native-picker-select";
-import { FIREBASE_AUTH } from "../../Firebase";
-import { styles } from "../styles/style";
-import { SafeAreaView } from "react-native-safe-area-context";
-import axios from "axios";
 import { useEffect } from "react";
-import { EarthquakeCard } from "../common/EarthquakeCard";
-import NavBar from "../common/NavBar";
+import React, { useState } from "react";
+import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
+
+import axios from "axios";
+import RNPickerSelect from "react-native-picker-select";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { FIREBASE_AUTH } from "../../../Firebase";
+
+import { styles } from "../../common/styles/style";
+import NavBar from "../../common/components/NavBar";
+import { EarthquakeCard } from "../../common/components/EarthquakeCard";
+import {
+  getColorBasedOnMagnitude,
+  showToastWithGravityAndOffset,
+} from "../../common/utilities/functions";
 
 export const Home = ({ navigation }: any) => {
   const [selectMagnitude, setSelectMagnitude] = useState<string | null>(null);
@@ -35,14 +42,14 @@ export const Home = ({ navigation }: any) => {
   ];
 
   const fetchEarthquakes = (url: string) => {
+    setLoading(true);
     axios
       .get(url)
       .then((response) => {
-        setLoading(true);
         setEarthquakes(response.data.features);
       })
-      .catch((error) => {
-        console.error(error);
+      .catch(() => {
+        showToastWithGravityAndOffset({ mess: "Error fetching data" });
       })
       .finally(() => {
         setLoading(false);
@@ -130,7 +137,7 @@ export const Home = ({ navigation }: any) => {
             width: "100%",
           }}
         >
-          {earthquakes.length == 0 ? (
+          {earthquakes.length === 0 ? (
             <Text
               style={{
                 marginTop: 200,
@@ -165,14 +172,4 @@ export const Home = ({ navigation }: any) => {
       <NavBar navigation={navigation} />
     </SafeAreaView>
   );
-};
-
-export const getColorBasedOnMagnitude = (magnitude: number) => {
-  if (magnitude < 2) {
-    return "green";
-  } else if (magnitude >= 2 && magnitude < 4) {
-    return "orange";
-  } else {
-    return "red";
-  }
 };

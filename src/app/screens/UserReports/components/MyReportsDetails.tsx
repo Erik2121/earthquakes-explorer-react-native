@@ -1,23 +1,36 @@
-import { getColorBasedOnMagnitude } from "./Home";
-import { styles } from "../styles/style";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { TouchableOpacity, View, Image, Text } from "react-native";
-import { DetailsCard } from "./EarthquakeDetails";
 import { useEffect, useState } from "react";
+import { TouchableOpacity, View, Image, Text } from "react-native";
+
 import axios from "axios";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { Earthquake } from ".././../../common/utilities/Types";
+import { styles } from "../../../common/styles/style";
+import { DetailsCard } from "../../../common/components/DetailsCard";
+import {
+  getColorBasedOnMagnitude,
+  showToastWithGravityAndOffset,
+} from "../../../common/utilities/functions";
 
 export const MyReportsDetails = ({ route, navigation }: any) => {
   const { detailsUrl } = route.params;
-  const [details, setDetails] = useState<any | null>(null);
+
+  const [details, setDetails] = useState<Earthquake | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const fetchDetails = (url: string) => {
+    setLoading(true);
     axios
       .get(url)
       .then((response) => {
         setDetails(response.data);
       })
-      .catch((error) => {
-        console.error(error);
+      .catch(() => {
+        setLoading(false);
+        showToastWithGravityAndOffset({ mess: "Error fetching data" });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   useEffect(() => {
@@ -39,7 +52,7 @@ export const MyReportsDetails = ({ route, navigation }: any) => {
       >
         <TouchableOpacity onPress={() => navigation.navigate("MyReports")}>
           <Image
-            source={require("../../assets/backButton.png")}
+            source={require("../../../assets/backButton.png")}
             style={{ width: 30, height: 30 }}
           />
         </TouchableOpacity>
@@ -49,7 +62,7 @@ export const MyReportsDetails = ({ route, navigation }: any) => {
           </Text>
         </View>
       </View>
-      {details?.length !== 0 && (
+      {details && !loading && (
         <View
           style={{
             display: "flex",
@@ -83,7 +96,7 @@ export const MyReportsDetails = ({ route, navigation }: any) => {
 
           <DetailsCard title={"Title:"} value={details?.title} />
           <DetailsCard title="Place:" value={details?.place} />
-          <DetailsCard title="Time:" value={details?.time} />
+          <DetailsCard title="Time:" value={details?.time as string} />
           <DetailsCard title="Status:" value={details?.status} />
           <DetailsCard title="Tsunami risk:" value={details?.tsunami} />
         </View>

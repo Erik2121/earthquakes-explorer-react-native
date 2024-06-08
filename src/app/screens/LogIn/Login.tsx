@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   View,
   Text,
@@ -6,17 +7,21 @@ import {
   KeyboardAvoidingView,
   TouchableOpacity,
 } from "react-native";
-import React, { useEffect } from "react";
-import { FIREBASE_AUTH } from "../../Firebase";
+
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../styles/style";
-import { Logo } from "../../common/Logo";
+
+import { FIREBASE_AUTH } from "../../../Firebase";
+
+import { styles } from "../../common/styles/style";
+import { Logo } from "../../common/components/Logo";
+import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
 
 export const Login = ({ navigation }: any) => {
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
-  const [loading, setLoading] = React.useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const auth = FIREBASE_AUTH;
 
   const handleLogin = async () => {
@@ -24,6 +29,7 @@ export const Login = ({ navigation }: any) => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
     } catch (error) {
+      showToastWithGravityAndOffset({ mess: "Error logging in" });
     } finally {
       setLoading(false);
     }

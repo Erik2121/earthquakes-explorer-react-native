@@ -1,10 +1,13 @@
-import { View, Text, TouchableOpacity, Image } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../styles/style";
-import { Input } from "@rneui/themed";
 import { useState } from "react";
-import { Button } from "@rneui/base";
+import { View, Text, TouchableOpacity, Image } from "react-native";
+
 import axios from "axios";
+import { Button } from "@rneui/base";
+import { Input } from "@rneui/themed";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { styles } from "../../common/styles/style";
+import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
 
 export const ReportEarthquake = ({ navigation }: any) => {
   const [title, setTitle] = useState("");
@@ -28,10 +31,10 @@ export const ReportEarthquake = ({ navigation }: any) => {
         }
       )
       .then(() => {
-        navigation.navigate("MyReports", { reFetch: true });
+        navigation.navigate("MyReports");
       })
-      .catch((error) => {
-        console.error(error);
+      .catch(() => {
+        showToastWithGravityAndOffset({ mess: "Error posting data" });
       });
   };
 

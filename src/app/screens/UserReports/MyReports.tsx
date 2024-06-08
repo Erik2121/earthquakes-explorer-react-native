@@ -1,21 +1,25 @@
-import { TouchableOpacity, View, Text, ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../styles/style";
-import { Icon } from "@rneui/base";
 import { useCallback, useState } from "react";
-import axios from "axios";
-import { EarthquakeCard } from "../common/EarthquakeCard";
-import { getColorBasedOnMagnitude } from "./Home";
-import NavBar from "../common/NavBar";
-import { useFocusEffect } from "@react-navigation/native";
-import { getData, storeData } from "../../common/storage/localDataStorage";
-import { showToastWithGravityAndOffset } from "../../common/functions";
+import { TouchableOpacity, View, Text, ScrollView } from "react-native";
 
-export const MyReports = ({ navigation, route }: any) => {
+import axios from "axios";
+import { Icon } from "@rneui/base";
+import { useFocusEffect } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { Earthquake } from "../../common/utilities/Types";
+import { styles } from "../../common/styles/style";
+import NavBar from "../../common/components/NavBar";
+import { EarthquakeCard } from "../../common/components/EarthquakeCard";
+import { getColorBasedOnMagnitude } from "../../common/utilities/functions";
+import { getData, storeData } from "../../common/utilities/localDataStorage";
+import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
+
+export const MyReports = ({ navigation }: any) => {
   const [loading, setLoading] = useState(false);
-  const [earthquakes, setEarthquakes] = useState<any[]>([]);
+  const [earthquakes, setEarthquakes] = useState<Earthquake[]>([]);
 
   const fetchEarthquakes = async (url: string) => {
+    setLoading(true);
     try {
       const response = await axios.get(url);
       setEarthquakes(response.data);
@@ -24,6 +28,7 @@ export const MyReports = ({ navigation, route }: any) => {
       getData("myReportedEarthquakes").then((data) => {
         setEarthquakes(data);
       });
+      setLoading(false);
       showToastWithGravityAndOffset({
         mess: "Error fetching data",
       });
@@ -69,7 +74,7 @@ export const MyReports = ({ navigation, route }: any) => {
           marginTop: 30,
         }}
       >
-        {earthquakes?.length == 0 ? (
+        {earthquakes?.length == 0 || loading ? (
           <Text
             style={{
               marginTop: 200,

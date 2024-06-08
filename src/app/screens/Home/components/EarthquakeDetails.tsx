@@ -1,22 +1,34 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "../styles/style";
 import { TouchableOpacity, View, Text, Image } from "react-native";
-import { getColorBasedOnMagnitude } from "./Home";
+
+import axios from "axios";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { Earthquake } from "../../../common/utilities/Types";
+import { styles } from "../../../common/styles/style";
+import { DetailsCard } from "../../../common/components/DetailsCard";
+import {
+  getColorBasedOnMagnitude,
+  showToastWithGravityAndOffset,
+} from "../../../common/utilities/functions";
 
 export const EarthquakeDetails = ({ route, navigation }: any) => {
   const { detailsUrl } = route.params;
-  const [details, setDetails] = useState<any | null>(null);
+  const [details, setDetails] = useState<Earthquake | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const fetchDetails = (url: string) => {
+    setLoading(true);
     axios
       .get(url)
       .then((response) => {
         setDetails(response.data.properties);
       })
       .catch((error) => {
-        console.error(error);
+        showToastWithGravityAndOffset({ mess: "Error fetching data" });
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
   useEffect(() => {
@@ -35,7 +47,7 @@ export const EarthquakeDetails = ({ route, navigation }: any) => {
       >
         <TouchableOpacity onPress={() => navigation.navigate("Home")}>
           <Image
-            source={require("../../assets/backButton.png")}
+            source={require("../../../assets/backButton.png")}
             style={{ width: 30, height: 30 }}
           />
         </TouchableOpacity>
@@ -45,7 +57,7 @@ export const EarthquakeDetails = ({ route, navigation }: any) => {
           </Text>
         </View>
       </View>
-      {details?.length !== 0 && (
+      {!loading && details ? (
         <View
           style={{
             display: "flex",
@@ -81,38 +93,16 @@ export const EarthquakeDetails = ({ route, navigation }: any) => {
           <DetailsCard title="Place:" value={details?.place} />
           <DetailsCard
             title="Time:"
-            value={new Date(details?.time).toLocaleString() || details?.time}
+            value={new Date(details?.time).toLocaleString()}
           />
           <DetailsCard title="Status:" value={details?.status} />
           <DetailsCard title="Tsunami risk:" value={details?.tsunami} />
         </View>
+      ) : (
+        <View>
+          <Text>Loading...</Text>
+        </View>
       )}
     </SafeAreaView>
-  );
-};
-
-export const DetailsCard = ({
-  title,
-  value,
-}: {
-  title: string;
-  value: string;
-}) => {
-  return (
-    <View
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "space-between",
-        borderBottomWidth: 1,
-        borderBottomColor: "gray",
-        padding: 10,
-        width: "100%",
-        height: 50,
-      }}
-    >
-      <Text style={{ fontSize: 16, fontWeight: "bold" }}>{title}</Text>
-      <Text style={{ fontSize: 16 }}>{value}</Text>
-    </View>
   );
 };
