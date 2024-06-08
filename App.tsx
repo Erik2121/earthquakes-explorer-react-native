@@ -6,6 +6,10 @@ import { useEffect, useState } from "react";
 import { User, onAuthStateChanged } from "firebase/auth";
 import { FIREBASE_AUTH } from "./src/Firebase";
 import { SignUp } from "./src/app/screens/SignUp";
+import { EarthquakeDetails } from "./src/app/screens/EarthquakeDetails";
+import { Settings } from "./src/app/screens/Settings";
+import { MyReports } from "./src/app/screens/MyReports";
+import { MyReportsDetails } from "./src/app/screens/MyReportsDetails";
 
 const Stack = createNativeStackNavigator();
 
@@ -17,6 +21,26 @@ const InsideLayout = () => {
       <InsideStack.Screen
         name="Home"
         component={Home}
+        options={{ headerShown: false }}
+      />
+      <InsideStack.Screen
+        name="EarthquakeDetails"
+        component={EarthquakeDetails}
+        options={{ headerShown: false }}
+      />
+      <InsideStack.Screen
+        name="Settings"
+        component={Settings}
+        options={{ headerShown: false }}
+      />
+      <InsideStack.Screen
+        name="MyReports"
+        component={MyReports}
+        options={{ headerShown: false }}
+      />
+      <InsideStack.Screen
+        name="MyReportsDetails"
+        component={MyReportsDetails}
         options={{ headerShown: false }}
       />
     </InsideStack.Navigator>

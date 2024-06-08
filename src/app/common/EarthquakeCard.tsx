@@ -5,7 +5,8 @@ interface EarthquakeCardProps {
   title: string;
   mag: number;
   detailsPageUrl: string;
-  navigation?: any;
+  navigationPage?: string;
+  navigation: any;
 }
 
 export const EarthquakeCard = ({
@@ -14,6 +15,7 @@ export const EarthquakeCard = ({
   mag,
   detailsPageUrl,
   navigation,
+  navigationPage = "EarthquakeDetails",
 }: EarthquakeCardProps) => {
   return (
     <View
@@ -54,6 +56,7 @@ export const EarthquakeCard = ({
             justifyContent: "space-between",
             alignItems: "flex-end",
             height: "100%",
+            padding: 2,
           }}
         >
           <Text style={{ fontSize: 16, fontWeight: "bold", color: "white" }}>
@@ -70,7 +73,9 @@ export const EarthquakeCard = ({
               alignItems: "center",
             }}
             onPress={() =>
-              navigation.navigate("Details", { url: detailsPageUrl })
+              navigation.navigate(navigationPage, {
+                detailsUrl: detailsPageUrl,
+              })
             }
           >
             <Text style={{ color: "white", fontWeight: "bold" }}>

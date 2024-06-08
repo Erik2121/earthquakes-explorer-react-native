@@ -1,11 +1,4 @@
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
-  ActivityIndicator,
-  ScrollView,
-} from "react-native";
+import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
 import React, { useState } from "react";
 import RNPickerSelect from "react-native-picker-select";
 import { FIREBASE_AUTH } from "../../Firebase";
@@ -14,8 +7,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import axios from "axios";
 import { useEffect } from "react";
 import { EarthquakeCard } from "../common/EarthquakeCard";
+import NavBar from "../common/NavBar";
 
-export const Home = () => {
+export const Home = ({ navigation }: any) => {
   const [selectMagnitude, setSelectMagnitude] = useState<string | null>(null);
   const [selectPeriod, setSelectPeriod] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -62,16 +56,6 @@ export const Home = () => {
       );
     else setEarthquakes([]);
   }, [selectMagnitude, selectPeriod]);
-
-  const getColorBasedOnMagnitude = (magnitude: number) => {
-    if (magnitude < 2) {
-      return "green";
-    } else if (magnitude >= 2 && magnitude < 4) {
-      return "orange";
-    } else {
-      return "red";
-    }
-  };
 
   return (
     <SafeAreaView style={styles.insideContainer}>
@@ -169,13 +153,26 @@ export const Home = () => {
                   color={getColorBasedOnMagnitude(earthquake.properties.mag)}
                   title={earthquake.properties.place}
                   mag={earthquake.properties.mag.toFixed(2)}
-                  detailsPageUrl={earthquake.properties.url}
+                  detailsPageUrl={earthquake?.properties.detail}
+                  navigation={navigation}
                 />
               ))}
             </ScrollView>
           )}
         </View>
       </View>
+
+      <NavBar navigation={navigation} />
     </SafeAreaView>
   );
+};
+
+export const getColorBasedOnMagnitude = (magnitude: number) => {
+  if (magnitude < 2) {
+    return "green";
+  } else if (magnitude >= 2 && magnitude < 4) {
+    return "orange";
+  } else {
+    return "red";
+  }
 };
