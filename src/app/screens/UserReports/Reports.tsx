@@ -125,7 +125,7 @@ export const Reports = ({ navigation }: any) => {
                 key={index}
                 color={getColorBasedOnMagnitude(earthquake.mag)}
                 title={earthquake.place}
-                mag={(earthquake?.mag).toFixed(2) as unknown as number}
+                mag={earthquake?.mag}
                 detailsPageUrl={earthquake.id}
                 navigationPage="MyReportsDetails"
                 navigation={navigation}
