@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { View, Text, TouchableOpacity, Image } from "react-native";
 
-import axios from "axios";
 import { Button } from "@rneui/base";
 import { Input } from "@rneui/themed";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { styles } from "../../common/styles/style";
-import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
+import { addReport } from "../../common/utilities/reports";
 
 export const ReportEarthquake = ({ navigation }: any) => {
   const [title, setTitle] = useState("");
@@ -17,25 +16,16 @@ export const ReportEarthquake = ({ navigation }: any) => {
   const [tsunami, setTsunami] = useState("");
   const [status, setStatus] = useState("");
 
-  const postEarthquake = () => {
-    axios
-      .post(
-        `https://example.mockapi.io/earthquake/myReportedEarthquakes`,
-        {
-          title,
-          mag: magnitude as unknown as number,
-          place,
-          time: date,
-          tsunami,
-          status,
-        }
-      )
-      .then(() => {
-        navigation.navigate("MyReports");
-      })
-      .catch(() => {
-        showToastWithGravityAndOffset({ mess: "Error posting data" });
-      });
+  const postEarthquake = async () => {
+    await addReport({
+      title,
+      mag: parseFloat(magnitude) || 0,
+      place,
+      time: date,
+      tsunami,
+      status,
+    });
+    navigation.navigate("MyReports");
   };
 
   return (

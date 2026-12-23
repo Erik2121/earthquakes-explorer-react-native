@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { TouchableOpacity, View, Text, ScrollView } from "react-native";
 
-import axios from "axios";
 import { Icon, Input } from "@rneui/base";
 import { useFocusEffect } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,54 +10,24 @@ import { styles } from "../../common/styles/style";
 import NavBar from "../../common/components/NavBar";
 import { EarthquakeCard } from "../../common/components/EarthquakeCard";
 import { getColorBasedOnMagnitude } from "../../common/utilities/functions";
-import { getData, storeData } from "../../common/utilities/localDataStorage";
-import { showToastWithGravityAndOffset } from "../../common/utilities/functions";
+import { getReports } from "../../common/utilities/reports";
 
 export const Reports = ({ navigation }: any) => {
   const [loading, setLoading] = useState(false);
   const [earthquakes, setEarthquakes] = useState<Earthquake[]>([]);
   const [search, setSearch] = useState("");
 
-  const fetchEarthquakes = async (url: string) => {
-    setLoading(true);
-    try {
-      const response = await axios.get(url);
-      setEarthquakes(response.data);
-      storeData(response.data, "myReportedEarthquakes");
-    } catch (error) {
-      getData("myReportedEarthquakes").then((data) => {
-        setEarthquakes(data);
-      });
-      setLoading(false);
-      showToastWithGravityAndOffset({
-        mess: "Error fetching data",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const searchEarthquakes = (search: string) => {
-    const filteredEarthquakes = earthquakes.filter((earthquake) =>
-      earthquake.place.toLowerCase().includes(search.toLowerCase())
-    );
-    setEarthquakes(filteredEarthquakes);
-  };
-
-  useEffect(() => {
-    if (search !== "") searchEarthquakes(search);
-    else
-      fetchEarthquakes(
-        `https://example.mockapi.io/earthquake/myReportedEarthquakes`
-      );
-  }, [search]);
+  const visibleEarthquakes = earthquakes.filter((earthquake) =>
+    earthquake.place.toLowerCase().includes(search.toLowerCase())
+  );
 
   useFocusEffect(
     useCallback(() => {
-      fetchEarthquakes(
-        `https://example.mockapi.io/earthquake/myReportedEarthquakes`
-      );
-      return () => setLoading(true);
+      setLoading(true);
+      getReports().then((reports) => {
+        setEarthquakes(reports);
+        setLoading(false);
+      });
     }, [])
   );
 
@@ -103,7 +72,7 @@ export const Reports = ({ navigation }: any) => {
           marginTop: 20,
         }}
       >
-        {earthquakes?.length == 0 || loading ? (
+        {visibleEarthquakes.length === 0 || loading ? (
           <Text
             style={{
               marginTop: 200,
@@ -120,7 +89,7 @@ export const Reports = ({ navigation }: any) => {
               width: "100%",
             }}
           >
-            {earthquakes?.map((earthquake, index) => (
+            {visibleEarthquakes.map((earthquake, index) => (
               <EarthquakeCard
                 key={index}
                 color={getColorBasedOnMagnitude(earthquake.mag)}

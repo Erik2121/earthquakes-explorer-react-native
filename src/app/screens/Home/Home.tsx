@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useCallback, useEffect } from "react";
-import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, Image, FlatList } from "react-native";
 
 import axios from "axios";
 import RNPickerSelect from "react-native-picker-select";
@@ -47,7 +47,12 @@ export const Home = ({ navigation }: any) => {
     axios
       .get(url)
       .then((response) => {
-        setEarthquakes(response.data.features);
+        // USGS leaves the magnitude empty for some events
+        setEarthquakes(
+          response.data.features.filter(
+            (earthquake: any) => earthquake.properties.mag !== null
+          )
+        );
       })
       .catch(() => {
         showToastWithGravityAndOffset({ mess: "Error fetching data" });
@@ -162,23 +167,23 @@ export const Home = ({ navigation }: any) => {
               {loading ? "Loading..." : "No earthquakes found for this period"}
             </Text>
           ) : (
-            <ScrollView
+            <FlatList
               style={{
                 height: "100%",
                 width: "100%",
               }}
-            >
-              {earthquakes.map((earthquake, index) => (
+              data={earthquakes}
+              keyExtractor={(earthquake) => earthquake.id}
+              renderItem={({ item: earthquake }) => (
                 <EarthquakeCard
-                  key={index}
                   color={getColorBasedOnMagnitude(earthquake.properties.mag)}
                   title={earthquake.properties.place}
                   mag={earthquake.properties.mag.toFixed(2)}
                   detailsPageUrl={earthquake?.properties.detail}
                   navigation={navigation}
                 />
-              ))}
-            </ScrollView>
+              )}
+            />
           )}
         </View>
       </View>
